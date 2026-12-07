@@ -1,0 +1,12 @@
+src/
+├── lib/
+│   └── rag/
+│       ├── chunker.py       # Hàm cắt văn bản & làm sạch dữ liệu
+│       ├── embeddings.py    # Tạo vector bằng Gemini Embedding API
+│       ├── vector_store.py  # Kết nối Supabase pgvector (insert & search)
+│       └── prompt.py        # Template chống ảo giác & định dạng trích dẫn
+├── app/api/ (hoặc routes/)
+│   ├── ingest.py            # API nhận tài liệu -> chunk -> lưu DB
+│   └── chat.py              # API nhận câu hỏi -> search -> stream LLM
+└── components/
+    └── AiTutorChat.tsx      # Khung chat nổi trên web + hiển thị nguồn
